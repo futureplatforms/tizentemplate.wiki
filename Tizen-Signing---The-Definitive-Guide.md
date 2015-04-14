@@ -66,3 +66,38 @@ Confusingly there are at least three ways of doing this from the command line:
 `web-install` and its friends live in `~/tizen-wearable-sdk/tools/ide/bin`.  Use `web-list` to list all installed widgets.  
 
 Output looks like this: 
+    No                             Name          Version                                                             GUID       Package ID                   App ID
+
+    --                               --             ----                                                          -------            -----                    -----
+
+    1                        Navigator           1.0.46                                      http://yourdomain/navigator       grk68HBhDL     grk68HBhDL.Navigator
+
+    2                          Running         0.8.9251                                        http://yourdomain/Running       bNAm8uFvZ6       bNAm8uFvZ6.Running
+
+    3                           TizenApp            1.0.0                                         http://yourdomain/TizenApp       kLrquPeT7j        kLrquPeT7j.TizenApp
+
+Use `web-uninstall -i kLrquPeT7j.TizenApp` to uninstall the app.  Now use `web-install -w path_to_app.wgt` to install a new version.
+
+Finally, use `web-run -i kLrquPeT7j.TizenApp` to run the app, or `web-debug -i kLrquPeT7j.TizenApp` to debug it.  Debugging it when attached over USB will give a URL you can visit to view a console/web inspector.
+
+## Method 2: `sdb`
+`sdb` lives in `~/tizen-wearable-sdk/tools`.  Use `sdb uninstall kLrquPeT7j`, followed by `sdb install path_to_app.wgt` to uninstall and reinstall the app.
+
+## Method 3: `pkgcmd` and `wrt-launcher`
+These commands live in `/usr/bin` on the watch itself.  Begin by pushing your `.wgt` on to the device using `sdb push`, e.g. `sdb push app.wgt /opt/usr/apps/tmp/app.wgt`.
+
+Now access a shell on the device using `sdb shell`, and install the app using `/usr/bin/pkgcmd -i -q -t wgt -p "/opt/usr/apps/tmp/app.wgt"`.
+
+This method can be useful to gain more information about what has gone wrong when installing the app.
+
+# Help!  App will not install
+If, after checking and rechecking your certificates, the app will not install, check the following things:
+
+## Ensure the time is set correctly!
+The watch's time defaults to Jan 1 2014.  If the watch is not on a WiFi network and set to automatic time, it may well be wrong, this will cause the certificate to appear invalid.
+
+## Uninstall the app before installing it!
+If you have changed the certificate you are using, e.g. to add extra devices to the profile, the device may not let you install the app on top of a previous version.  Uninstall the app first, then install the new one.
+
+## Ensure your build folder has nothing it shouldn't
+Previously a stray `.htaccess` hidden file, possibly from a previous certificate, has been present in the build folder and included in the build, and has caused the app to not install.  The Tizen build script places only the required files in a brand new folder before building.
