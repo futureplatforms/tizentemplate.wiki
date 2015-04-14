@@ -66,6 +66,7 @@ Confusingly there are at least three ways of doing this from the command line:
 `web-install` and its friends live in `~/tizen-wearable-sdk/tools/ide/bin`.  Use `web-list` to list all installed widgets.  
 
 Output looks like this: 
+
     No                             Name          Version                                                             GUID       Package ID                   App ID
 
     --                               --             ----                                                          -------            -----                    -----
